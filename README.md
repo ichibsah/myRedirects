@@ -1,6 +1,6 @@
 # WWW Redirects
 
-This repository contains two PHP scripts that redirect requests from an allowed
+This repository contains PHP scripts that redirect requests from an allowed
 domain's root URL to the matching `www` hostname. For example,
 `https://opendotsolutions.de/` redirects to
 `https://www.opendotsolutions.de/`.
@@ -21,16 +21,48 @@ Requests for `www` hostnames or non-root paths are not redirected.
 
 ## Choosing a script
 
-The scripts are alternatives; choose the one whose allowlist and behavior you
-want to deploy:
+The scripts are alternatives; deploy the one whose allowlist and behavior you
+want:
 
-| File | Allowed domains | Additional behavior |
-| --- | --- | --- |
-| `index1.php` | `opendotsolutions.com`, `opendotsolutions.de`, `opendotsolutions.shop` | A simpler implementation. Non-redirect requests are explicitly given a `200` status. |
-| `index2.php` | The same three domains, plus `skylinewebservice.uk` | Validates the hostname and request URI before redirecting. Non-redirect requests continue through the rest of the application. |
+### `index.php`
 
-For the script to run as the site's front controller, deploy the chosen file as
-the entry point configured by your web server (commonly `index.php`).
+This is the current entry point and allowlists:
+
+- `embik.com`
+- `ibrahimsawadogo.pro`
+- `imsawadogo.com`
+- `imsawadogo.de`
+- `kantamanto.trade`
+- `mdglobalfoods.de`
+- `opendotsolutions.com`
+- `opendotsolutions.de`
+- `perfumehubghana.com`
+- `pure-heaven.de`
+- `reddot.africa`
+- `sawadogo.eu`
+- `sawadogo.xyz`
+- `skylinewebservice.com`
+- `skylinewebservice.de`
+- `skylinewebservice.uk`
+- `sytreasure.com`
+- `tulipa369.com`
+- `waterservice.biz`
+- `wifiboss.link`
+
+`pure-heaven.de` is included in the allowlist, but its nameserver/DNS issue must
+be fixed before requests for it can reach this script.
+
+### Other scripts
+
+- `index1.php` is a simpler implementation for
+  `opendotsolutions.com`, `opendotsolutions.de`, and `opendotsolutions.shop`.
+  It explicitly sets the response status to `200` when it does not redirect.
+- `index2.php` allows those same three domains plus
+  `skylinewebservice.uk`. It validates the hostname and request URI; requests
+  that do not redirect continue through the application.
+
+If deploying an alternative, configure the web server to use that file as the
+site's entry point.
 
 ## Redirect examples
 
@@ -38,9 +70,9 @@ the entry point configured by your web server (commonly `index.php`).
 | --- | --- |
 | `http://opendotsolutions.com/` | `301` to `http://www.opendotsolutions.com/` |
 | `https://opendotsolutions.de/?ref=123` | `301` to `https://www.opendotsolutions.de/?ref=123` |
-| `https://www.opendotsolutions.shop/` | No redirect |
+| `https://www.sawadogo.eu/` | No redirect |
 | `https://opendotsolutions.com/about` | No redirect |
-| `https://skylinewebservice.uk/` with `index2.php` | `301` to `https://www.skylinewebservice.uk/` |
+| `https://skylinewebservice.uk/` | `301` to `https://www.skylinewebservice.uk/` |
 | A hostname not in the selected script's allowlist | `400 Bad Request` |
 
 The destination scheme is determined from PHP's HTTPS setting. When a valid

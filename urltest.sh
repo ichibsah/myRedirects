@@ -1,10 +1,26 @@
 #!/usr/bin/env bash
 
 domains=(
+    "embik.com"
+    "ibrahimsawadogo.pro"
+    "imsawadogo.com"
+    "imsawadogo.de"
+    "kantamanto.trade"
+    "mdglobalfoods.de"
     "opendotsolutions.com"
     "opendotsolutions.de"
-    "opendotsolutions.shop"
+    "perfumehubghana.com"
+    "pure-heaven.de"
+    "reddot.africa"
+    "sawadogo.eu"
+    "sawadogo.xyz"
+    "skylinewebservice.com"
+    "skylinewebservice.de"
     "skylinewebservice.uk"
+    "sytreasure.com"
+    "tulipa369.com"
+    "waterservice.biz"
+    "wifiboss.link"
 )
 
 for domain in "${domains[@]}"; do
