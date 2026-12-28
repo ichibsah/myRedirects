@@ -45,6 +45,7 @@ $domains = [
     'sawadogo.xyz',
     'skylinewebservice.com',
     'skylinewebservice.de',
+    'skylinewebservice.co.uk',
     'skylinewebservice.uk',
     'sytreasure.com',
     'tulipa369.com',
@@ -74,6 +75,10 @@ foreach ($domains as $domain) {
         ]
     );
 }
+
+$rules['attendance.waterservice.biz']['destination'] =
+    'www.waterservice.biz/hr_attendance/d7acdfca-90ed-4085-ae95-51c7d4130150';
+$rules['attendance.waterservice.biz']['scheme'] = 'https';
 
 /*
  * OPTIONAL DOMAIN OVERRIDES
