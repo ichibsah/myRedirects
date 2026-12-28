@@ -1,27 +1,32 @@
 #!/usr/bin/env bash
 
-domains=(
-    "embik.com"
-    "ibrahimsawadogo.pro"
-    "imsawadogo.com"
-    "imsawadogo.de"
-    "kantamanto.trade"
-    "mdglobalfoods.de"
-    "opendotsolutions.com"
-    "opendotsolutions.de"
-    "perfumehubghana.com"
-    "pure-heaven.de"
-    "reddot.africa"
-    "sawadogo.eu"
-    "sawadogo.xyz"
-    "skylinewebservice.com"
-    "skylinewebservice.de"
-    "skylinewebservice.uk"
-    "sytreasure.com"
-    "tulipa369.com"
-    "waterservice.biz"
-    "wifiboss.link"
-)
+script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+source_file="$script_dir/source.php"
+
+if ! domain_list="$(awk '
+    /^\$domains[[:space:]]*=[[:space:]]*\[/ { in_domains = 1; found = 1; next }
+    in_domains && /^[[:space:]]*\];/ { closed = 1; exit }
+    in_domains {
+        start = index($0, "\047")
+        if (start == 0) next
+        value = substr($0, start + 1)
+        end = index(value, "\047")
+        if (end > 0) print substr(value, 1, end - 1)
+    }
+    END {
+        if (!found || !closed) exit 2
+    }
+' "$source_file")"; then
+    printf 'Error: could not read the $domains array from %s\n' "$source_file" >&2
+    exit 1
+fi
+
+if [[ -z "$domain_list" ]]; then
+    printf 'Error: no domains found in %s\n' "$source_file" >&2
+    exit 1
+fi
+
+mapfile -t domains <<< "$domain_list"
 
 for domain in "${domains[@]}"; do
 
